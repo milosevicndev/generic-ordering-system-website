@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naručino</title>
+  <meta name="description" content="Online porudžbine za restorane, picerije, pekare i kafiće. Tvoja prodavnica, tvoj brend, bez provizije po porudžbini.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2310b981'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>N</text></svg>">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mark">N</span><span data-brand></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#zasto" data-i18n="nav.why"></a>
+      <a href="#demo" data-i18n="nav.demo"></a>
+      <a href="#mogucnosti" data-i18n="nav.features"></a>
+      <a href="#poredjenje" data-i18n="nav.compare"></a>
+      <a href="#pitanja" data-i18n="nav.faq"></a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="sr">SR</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a class="btn btn-primary btn-sm" href="#zatrazi-demo" data-i18n="cta.demo"></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero center">
+    <div class="wrap">
+      <span class="eyebrow" data-i18n="hero.eyebrow"></span>
+      <h1 data-i18n-html="hero.title"></h1>
+      <p class="lead" data-i18n="hero.lead"></p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#zatrazi-demo" data-i18n="cta.demo"></a>
+        <a class="btn btn-ghost" href="#demo" data-i18n="cta.try"></a>
+      </div>
+      <p class="hero-note" data-i18n="hero.note"></p>
+
+      <div class="hero-stage" aria-hidden="true">
+        <div class="hero-laptop laptop">
+          <div class="win-bar"><i></i><i></i><i></i><span class="url">admin.vezuv.rs</span></div>
+          <div id="hero-admin"></div>
+        </div>
+        <div class="hero-phone phone"><div class="phone-screen"><div class="phone-notch"></div><div id="hero-store"></div></div></div>
+        <div class="ticker" id="ticker"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why / calculator -->
+  <section id="zasto">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="why.eyebrow"></span>
+        <h2 data-i18n-html="why.title"></h2>
+        <p class="lead" data-i18n="why.lead"></p>
+      </div>
+      <div class="calc reveal">
+        <div class="panel">
+          <div class="field">
+            <label for="c-orders"><span data-i18n="why.orders"></span><b id="c-orders-v"></b></label>
+            <input id="c-orders" type="range" min="5" max="200" step="5" value="40">
+          </div>
+          <div class="field">
+            <label for="c-avg"><span data-i18n="why.avg"></span><b id="c-avg-v"></b></label>
+            <input id="c-avg" type="range" min="600" max="5000" step="100" value="1600">
+          </div>
+          <div class="field">
+            <label for="c-fee"><span data-i18n="why.fee"></span><b id="c-fee-v"></b></label>
+            <input id="c-fee" type="range" min="10" max="35" step="1" value="25">
+          </div>
+        </div>
+        <div class="panel calc-out">
+          <div class="big-num" id="c-save"></div>
+          <p data-i18n="why.save"></p>
+          <p id="c-year"></p>
+          <div class="calc-bars">
+            <div class="bar"><span data-i18n="why.bar1"></span><span class="track"><span class="fill" id="c-bar1" style="background:#f87171"></span></span><b id="c-bar1-v"></b></div>
+            <div class="bar"><span data-i18n="why.bar2"></span><span class="track"><span class="fill" id="c-bar2" style="background:var(--accent)"></span></span><b id="c-bar2-v"></b></div>
+          </div>
+          <p class="fine" data-i18n="why.fine"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive demo -->
+  <section id="demo" class="demo center">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="demo.eyebrow"></span>
+        <h2 data-i18n="demo.title"></h2>
+        <p class="lead" data-i18n="demo.lead"></p>
+        <div class="demo-switch" role="tablist">
+          <button type="button" role="tab" id="tab-guest" aria-selected="true">📱 <span data-i18n="demo.guest"></span></button>
+          <button type="button" role="tab" id="tab-admin" aria-selected="false">💻 <span data-i18n="demo.admin"></span></button>
+        </div>
+        <p class="demo-hint" data-i18n="demo.hint"></p>
+      </div>
+
+      <div class="demo-stage" id="stage-guest">
+        <div class="phone"><div class="phone-screen"><div class="phone-notch"></div><div id="demo-store"></div></div></div>
+        <div class="demo-side">
+          <h3 data-i18n="demo.sideTitle"></h3>
+          <p data-i18n="demo.sideText"></p>
+          <ol class="steps" id="steps">
+            <li data-step="1"><i>1</i><span data-i18n="demo.step1"></span></li>
+            <li data-step="2"><i>2</i><span data-i18n="demo.step2"></span></li>
+            <li data-step="3"><i>3</i><span data-i18n="demo.step3"></span></li>
+            <li data-step="4"><i>4</i><span data-i18n="demo.step4"></span></li>
+          </ol>
+          <button type="button" class="btn btn-ghost btn-sm hidden" id="go-admin" data-i18n="demo.goAdmin"></button>
+        </div>
+      </div>
+
+      <div class="demo-stage hidden" id="stage-admin">
+        <div class="laptop">
+          <div class="win-bar"><i></i><i></i><i></i><span class="url">admin.vezuv.rs</span></div>
+          <div id="demo-admin"></div>
+        </div>
+      </div>
+
+      <p class="demo-hint" style="margin-top:26px" data-i18n="demo.themes"></p>
+      <div class="theme-pills" id="theme-pills" role="radiogroup"></div>
+    </div>
+  </section>
+
+  <!-- Business types -->
+  <section id="vrste">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow" data-i18n="types.eyebrow"></span>
+        <h2 data-i18n="types.title"></h2>
+        <p class="lead" data-i18n="types.lead"></p>
+        <div class="types" role="tablist" id="types"></div>
+      </div>
+      <div class="type-show reveal">
+        <div>
+          <h3 id="type-title" style="font-size:30px"></h3>
+          <ul id="type-list"></ul>
+        </div>
+        <div class="phone"><div class="phone-screen"><div class="phone-notch"></div><div id="type-store"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A day -->
+  <section id="dan">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow" data-i18n="day.eyebrow"></span>
+        <h2 data-i18n="day.title"></h2>
+        <p class="lead" data-i18n="day.lead"></p>
+      </div>
+      <div class="day">
+        <div class="moment reveal"><time>08:30</time><span class="node"></span><div class="body"><div><h3 data-i18n="day.1.t"></h3><p data-i18n="day.1.p"></p></div><span class="tag" data-i18n="day.1.tag"></span></div></div>
+        <div class="moment reveal"><time>11:15</time><span class="node"></span><div class="body"><div><h3 data-i18n="day.2.t"></h3><p data-i18n="day.2.p"></p></div><span class="tag" data-i18n="day.2.tag"></span></div></div>
+        <div class="moment reveal"><time>13:00</time><span class="node"></span><div class="body"><div><h3 data-i18n="day.3.t"></h3><p data-i18n="day.3.p"></p></div><span class="tag" data-i18n="day.3.tag"></span></div></div>
+        <div class="moment reveal"><time>19:40</time><span class="node"></span><div class="body"><div><h3 data-i18n="day.4.t"></h3><p data-i18n="day.4.p"></p></div><span class="tag" data-i18n="day.4.tag"></span></div></div>
+        <div class="moment reveal"><time>23:00</time><span class="node"></span><div class="body"><div><h3 data-i18n="day.5.t"></h3><p data-i18n="day.5.p"></p></div><span class="tag" data-i18n="day.5.tag"></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="mogucnosti">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow" data-i18n="feat.eyebrow"></span>
+        <h2 data-i18n="feat.title"></h2>
+      </div>
+      <div class="features">
+        <div class="feat reveal"><div class="ic">🏷️</div><h3 data-i18n="feat.1.t"></h3><p data-i18n="feat.1.p"></p></div>
+        <div class="feat reveal"><div class="ic">👨‍🍳</div><h3 data-i18n="feat.2.t"></h3><p data-i18n="feat.2.p"></p></div>
+        <div class="feat reveal"><div class="ic">🗺️</div><h3 data-i18n="feat.3.t"></h3><p data-i18n="feat.3.p"></p></div>
+        <div class="feat reveal"><div class="ic">🕒</div><h3 data-i18n="feat.4.t"></h3><p data-i18n="feat.4.p"></p></div>
+        <div class="feat reveal"><div class="ic">👥</div><h3 data-i18n="feat.5.t"></h3><p data-i18n="feat.5.p"></p></div>
+        <div class="feat reveal"><div class="ic">⭐</div><h3 data-i18n="feat.6.t"></h3><p data-i18n="feat.6.p"></p></div>
+        <div class="feat reveal"><div class="ic">📊</div><h3 data-i18n="feat.7.t"></h3><p data-i18n="feat.7.p"></p></div>
+        <div class="feat reveal"><div class="ic">🌍</div><h3 data-i18n="feat.8.t"></h3><p data-i18n="feat.8.p"></p></div>
+        <div class="feat reveal"><div class="ic">📲</div><h3 data-i18n="feat.9.t"></h3><p data-i18n="feat.9.p"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compare -->
+  <section id="poredjenje">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow" data-i18n="cmp.eyebrow"></span>
+        <h2 data-i18n="cmp.title"></h2>
+      </div>
+      <div class="compare reveal">
+        <table>
+          <thead><tr><th></th><th class="us" data-i18n="cmp.us"></th><th data-i18n="cmp.agg"></th><th data-i18n="cmp.phone"></th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="cmp.1"></td><td class="us yes" data-i18n="cmp.1.us"></td><td class="no" data-i18n="cmp.1.agg"></td><td class="yes" data-i18n="cmp.1.ph"></td></tr>
+            <tr><td data-i18n="cmp.2"></td><td class="us yes" data-i18n="cmp.2.us"></td><td class="no" data-i18n="cmp.2.agg"></td><td class="meh" data-i18n="cmp.2.ph"></td></tr>
+            <tr><td data-i18n="cmp.3"></td><td class="us yes" data-i18n="cmp.3.us"></td><td class="no" data-i18n="cmp.3.agg"></td><td data-i18n="cmp.3.ph"></td></tr>
+            <tr><td data-i18n="cmp.4"></td><td class="us yes" data-i18n="cmp.4.us"></td><td class="yes" data-i18n="cmp.4.agg"></td><td class="no" data-i18n="cmp.4.ph"></td></tr>
+            <tr><td data-i18n="cmp.5"></td><td class="us yes" data-i18n="cmp.5.us"></td><td class="meh" data-i18n="cmp.5.agg"></td><td class="no" data-i18n="cmp.5.ph"></td></tr>
+            <tr><td data-i18n="cmp.6"></td><td class="us yes" data-i18n="cmp.6.us"></td><td class="yes" data-i18n="cmp.6.agg"></td><td class="no" data-i18n="cmp.6.ph"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Getting started -->
+  <section id="pocetak">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow" data-i18n="start.eyebrow"></span>
+        <h2 data-i18n="start.title"></h2>
+      </div>
+      <div class="start">
+        <div class="reveal"><h3 data-i18n="start.1.t"></h3><p data-i18n="start.1.p"></p></div>
+        <div class="reveal"><h3 data-i18n="start.2.t"></h3><p data-i18n="start.2.p"></p></div>
+        <div class="reveal"><h3 data-i18n="start.3.t"></h3><p data-i18n="start.3.p"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="pitanja">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow" data-i18n="faq.eyebrow"></span>
+        <h2 data-i18n="faq.title"></h2>
+        <div class="faq-filter" id="faq-filter">
+          <button type="button" data-cat="all" aria-pressed="true" data-i18n="faq.all"></button>
+          <button type="button" data-cat="price" aria-pressed="false" data-i18n="faq.c.price"></button>
+          <button type="button" data-cat="setup" aria-pressed="false" data-i18n="faq.c.setup"></button>
+          <button type="button" data-cat="use" aria-pressed="false" data-i18n="faq.c.use"></button>
+        </div>
+      </div>
+      <div class="faq reveal" id="faq">
+        <details data-cat="price"><summary data-i18n="faq.1.q"></summary><p data-i18n="faq.1.a"></p></details>
+        <details data-cat="price"><summary data-i18n="faq.2.q"></summary><p data-i18n="faq.2.a"></p></details>
+        <details data-cat="setup"><summary data-i18n="faq.3.q"></summary><p data-i18n="faq.3.a"></p></details>
+        <details data-cat="setup"><summary data-i18n="faq.4.q"></summary><p data-i18n="faq.4.a"></p></details>
+        <details data-cat="use"><summary data-i18n="faq.5.q"></summary><p data-i18n="faq.5.a"></p></details>
+        <details data-cat="use"><summary data-i18n="faq.6.q"></summary><p data-i18n="faq.6.a"></p></details>
+        <details data-cat="use"><summary data-i18n="faq.7.q"></summary><p data-i18n="faq.7.a"></p></details>
+        <details data-cat="price"><summary data-i18n="faq.8.q"></summary><p data-i18n="faq.8.a"></p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Request a demo -->
+  <section id="zatrazi-demo">
+    <div class="wrap">
+      <div class="cta-box reveal">
+        <div class="center">
+          <span class="eyebrow" data-i18n="form.eyebrow"></span>
+          <h2 data-i18n="form.title"></h2>
+          <p class="lead" data-i18n="form.lead"></p>
+        </div>
+        <form class="form" id="demo-form" novalidate>
+          <div><label for="f-name" data-i18n="form.name"></label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div><label for="f-business" data-i18n="form.business"></label><input id="f-business" name="business" autocomplete="organization" required></div>
+          <div><label for="f-email" data-i18n="form.email"></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div><label for="f-phone" data-i18n="form.phone"></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="full"><label for="f-type" data-i18n="form.type"></label>
+            <select id="f-type" name="type">
+              <option value="pizza" data-i18n="form.type.pizza"></option>
+              <option value="restaurant" data-i18n="form.type.restaurant"></option>
+              <option value="bakery" data-i18n="form.type.bakery"></option>
+              <option value="cafe" data-i18n="form.type.cafe"></option>
+              <option value="fast" data-i18n="form.type.fast"></option>
+              <option value="other" data-i18n="form.type.other"></option>
+            </select>
+          </div>
+          <div class="full"><label for="f-msg" data-i18n="form.msg"></label><textarea id="f-msg" name="message"></textarea></div>
+          <div class="full center">
+            <button class="btn btn-primary" type="submit" data-i18n="form.send"></button>
+            <p class="fine" data-i18n="form.privacy"></p>
+          </div>
+        </form>
+        <div class="form-ok hidden" id="form-ok">
+          <div class="big">🎉</div>
+          <h3 id="form-ok-t" style="font-size:26px"></h3>
+          <p class="lead" data-i18n="form.ok.p"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mark">N</span><span data-brand></span></a>
+    <span>© <span id="year"></span> · <span data-i18n="foot.made"></span></span>
+    <a class="sp" href="#top" data-i18n="foot.top"></a>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
